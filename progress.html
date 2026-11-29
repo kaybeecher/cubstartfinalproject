@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f49a61">
+
+  <title>Analytics · Sky Notes</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+
+    a.nav-item, a.btn, a.inline-link { text-decoration: none; }
+    a.nav-item { display: flex; align-items: center; }
+    a.btn { display: inline-flex; align-items: center; justify-content: center; }
+  </style>
+
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <!-- ==================================
+         SIDEBAR / NAVIGATION BAR
+    =================================== -->
+    <aside class="sidebar">
+
+      <div class="brand">
+        <span class="brand-cloud">☁</span>
+        <div>
+          <strong>sky notes</strong>
+          <small>YOUR STUDY SPACE</small>
+        </div>
+      </div>
+
+      <span class="nav-caption">WORKSPACE</span>
+
+      <nav aria-label="Main navigation">
+        <a class="nav-item" href="dashboard.html">
+          <span>▦</span> Dashboard
+        </a>
+        <a class="nav-item" href="assignments.html">
+          <span>▤</span> Assignments
+        </a>
+        <a class="nav-item selected" href="progress.html">
+          <span>◷</span> Analytics
+        </a>
+        <a class="nav-item" href="timer.html">
+          <span>◎</span> Focus timer
+        </a>
+      </nav>
+
+      <span class="nav-caption second">YOUR SPACE</span>
+
+      <a class="nav-item" id="sideAdd" href="assignments.html#new">
+        <span>＋</span> New task
+      </a>
+
+      <div class="side-bottom">
+        <div class="little-sun">✦</div>
+        <strong>One step at a time.</strong>
+        <p>
+          Small progress adds up.<br>
+          You're doing amazing!
+        </p>
+      </div>
+    </aside>
+
+    <!-- ==================================
+         MAIN CONTENT
+    =================================== -->
+    <main class="main-area">
+
+      <!-- Top navigation -->
+      <header class="topbar">
+        <div class="breadcrumbs">
+          WORKSPACE <span>/</span> <b id="crumb">ANALYTICS</b>
+        </div>
+
+        <div class="top-right">
+          <span id="todayDate"></span>
+          <a class="btn btn-coral" id="topAdd" href="assignments.html#new">
+            ＋ Add task
+          </a>
+        </div>
+      </header>
+
+      <!-- ==================================
+           ANALYTICS
+      =================================== -->
+      <section class="page is-active" id="analytics">
+
+        <div class="page-intro">
+          <div>
+            <p class="overline">LOOK HOW FAR YOU'VE COME</p>
+            <h1>Analytics<span class="period">.</span></h1>
+            <p class="muted">
+              Celebrate progress, not perfection.
+            </p>
+          </div>
+
+          <button class="btn btn-coral" id="exportCsv">
+            ↓ Export report
+          </button>
+        </div>
+
+        <!-- Completed-task statistics -->
+        <div class="stat-grid">
+
+          <div class="stat-card stat-white">
+            <span>Study time <em>◷</em></span>
+            <strong>20.5h</strong>
+            <small>Sample weekly total</small>
+          </div>
+
+          <div class="stat-card stat-white">
+            <span>Tasks completed <em>✓</em></span>
+            <strong id="analyticsCompleted">0</strong>
+            <small>From your task board</small>
+          </div>
+
+          <div class="stat-card stat-white">
+            <span>Average focus <em>◎</em></span>
+            <strong>2.4h</strong>
+            <small>Illustrative daily average</small>
+          </div>
+
+          <div class="stat-card stat-white">
+            <span>Consistency <em>✦</em></span>
+            <strong>72%</strong>
+            <small>Illustrative weekly rate</small>
+          </div>
+
+        </div>
+
+        <div class="analytics-layout">
+
+          <!-- Productivity overview -->
+          <article class="surface">
+            <div class="section-top">
+              <h3>Study activity</h3>
+              <span class="tag">THIS WEEK</span>
+            </div>
+
+            <p class="micro-copy">
+              The effort is adding up, day by day.
+            </p>
+
+            <div class="bar-chart tall" id="studyBars"></div>
+
+            <div class="chart-days">
+              <span>M</span><span>T</span><span>W</span>
+              <span>T</span><span>F</span><span>S</span><span>S</span>
+            </div>
+          </article>
+
+          <article class="surface">
+            <div class="section-top">
+              <h3>Your results</h3>
+              <span class="tag">TREND</span>
+            </div>
+
+            <div class="line-chart">
+              <svg
+                viewBox="0 0 320 175"
+                role="img"
+                aria-label="Illustrative upward trend"
+              >
+                <defs>
+                  <linearGradient id="areaFade" x1="0" x2="0" y1="0" y2="1">
+                    <stop stop-color="#ffa98f" stop-opacity=".26"/>
+                    <stop offset="1" stop-color="#ffa98f" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+
+                <path
+                  d="M10 145 L65 124 L115 132 L170 77 L225 93 L310 30 L310 170 L10 170 Z"
+                  fill="url(#areaFade)"
+                />
+
+                <polyline
+                  points="10,145 65,124 115,132 170,77 225,93 310,30"
+                  fill="none"
+                  stroke="#f99174"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+
+                <g fill="#fff" stroke="#f99174" stroke-width="3">
+                  <circle cx="10" cy="145" r="5"/>
+                  <circle cx="65" cy="124" r="5"/>
+                  <circle cx="115" cy="132" r="5"/>
+                  <circle cx="170" cy="77" r="5"/>
+                  <circle cx="225" cy="93" r="5"/>
+                  <circle cx="310" cy="30" r="5"/>
+                </g>
+              </svg>
+            </div>
+
+            <p class="micro-copy">Illustrative trend data</p>
+          </article>
+
+          <!-- Progress bars -->
+          <article class="surface">
+            <div class="section-top">
+              <h3>Course progress</h3>
+              <span class="tag">YOUR CLASSES</span>
+            </div>
+
+            <div id="courseProgress"></div>
+          </article>
+
+          <!-- Completed-task breakdown -->
+          <article class="surface">
+            <div class="section-top">
+              <h3>Task breakdown</h3>
+              <span class="tag">LIVE</span>
+            </div>
+
+            <div class="breakdown">
+              <div class="pie" id="taskPie"></div>
+
+              <div class="pie-legend">
+                <p>
+                  <i class="dot green"></i>
+                  Completed <b id="pieDone">0</b>
+                </p>
+                <p>
+                  <i class="dot orange"></i>
+                  In progress <b id="pieProgress">0</b>
+                </p>
+                <p>
+                  <i class="dot pink"></i>
+                  To do <b id="pieTodo">0</b>
+                </p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>

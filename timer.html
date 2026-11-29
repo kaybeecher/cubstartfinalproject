@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f49a61">
+
+  <title>Focus timer · Sky Notes</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    a.nav-item, a.btn, a.inline-link { text-decoration: none; }
+    a.nav-item { display: flex; align-items: center; }
+    a.btn { display: inline-flex; align-items: center; justify-content: center; }
+  </style>
+
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <!-- ==================================
+         SIDEBAR / NAVIGATION BAR
+    =================================== -->
+    <aside class="sidebar">
+
+      <div class="brand">
+        <span class="brand-cloud">☁</span>
+        <div>
+          <strong>sky notes</strong>
+          <small>YOUR STUDY SPACE</small>
+        </div>
+      </div>
+
+      <span class="nav-caption">WORKSPACE</span>
+
+      <nav aria-label="Main navigation">
+        <a class="nav-item" href="dashboard.html">
+          <span>▦</span> Dashboard
+        </a>
+        <a class="nav-item" href="assignments.html">
+          <span>▤</span> Assignments
+        </a>
+        <a class="nav-item" href="progress.html">
+          <span>◷</span> Analytics
+        </a>
+        <a class="nav-item selected" href="timer.html">
+          <span>◎</span> Focus timer
+        </a>
+      </nav>
+
+      <span class="nav-caption second">YOUR SPACE</span>
+
+      <a class="nav-item" id="sideAdd" href="assignments.html#new">
+        <span>＋</span> New task
+      </a>
+
+      <div class="side-bottom">
+        <div class="little-sun">✦</div>
+        <strong>One step at a time.</strong>
+        <p>
+          Small progress adds up.<br>
+          You're doing amazing!
+        </p>
+      </div>
+    </aside>
+
+    <!-- ==================================
+         MAIN CONTENT
+    =================================== -->
+    <main class="main-area">
+
+      <!-- Top navigation -->
+      <header class="topbar">
+        <div class="breadcrumbs">
+          WORKSPACE <span>/</span> <b id="crumb">FOCUS</b>
+        </div>
+
+        <div class="top-right">
+          <span id="todayDate"></span>
+          <a class="btn btn-coral" id="topAdd" href="assignments.html#new">
+            ＋ Add task
+          </a>
+        </div>
+      </header>
+
+      <!-- ==================================
+           FOCUS TIMER
+      =================================== -->
+      <section class="page is-active" id="focus">
+
+        <div class="focus-background">
+
+          <div class="focus-brand">
+            ☁ <span>sky notes</span>
+          </div>
+
+          <article class="timer-card">
+
+            <div class="section-top">
+              <h3>FOCUS SESSION</h3>
+              <span class="tag peach-tag">STAY PRESENT</span>
+            </div>
+
+            <div class="timer-ring" id="timerRing">
+              <div class="timer-inner">
+                <span>✦</span>
+              </div>
+            </div>
+
+            <div class="timer-numbers" id="timerNumbers">
+              25:00
+            </div>
+
+            <p class="timer-subtitle" id="timerSubtitle">
+              Ready to begin?
+            </p>
+
+            <div class="timer-actions">
+              <button class="btn btn-coral" id="timerStart">
+                ▶ Start
+              </button>
+
+              <button class="btn btn-outline" id="timerReset">
+                ↻ Reset
+              </button>
+            </div>
+
+            <div class="mode-switch">
+              <button class="mode active" data-minutes="25">
+                Focus · 25 min
+              </button>
+
+              <button class="mode" data-minutes="5">
+                Short break · 5 min
+              </button>
+
+              <button class="mode" data-minutes="15">
+                Long break · 15 min
+              </button>
+            </div>
+
+            <p class="focus-quote">
+              One task. One moment. You've got this. ♡
+            </p>
+
+          </article>
+
+          <p class="focus-footnote">
+            A little focus goes a long way.
+          </p>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>

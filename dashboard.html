@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f49a61">
+
+  <title>Dashboard · Sky Notes</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+
+    a.nav-item { display: flex; align-items: center; }
+    a.btn { display: inline-flex; align-items: center; justify-content: center; }
+  </style>
+
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <!-- ==================================
+         SIDEBAR / NAVIGATION BAR
+    =================================== -->
+    <aside class="sidebar">
+
+      <div class="brand">
+        <span class="brand-cloud">☁</span>
+        <div>
+          <strong>sky notes</strong>
+          <small>YOUR STUDY SPACE</small>
+        </div>
+      </div>
+
+      <span class="nav-caption">WORKSPACE</span>
+
+      <nav aria-label="Main navigation">
+        <a class="nav-item selected" href="dashboard.html">
+          <span>▦</span> Dashboard
+        </a>
+        <a class="nav-item" href="assignments.html">
+          <span>▤</span> Assignments
+        </a>
+        <a class="nav-item" href="progress.html">
+          <span>◷</span> Analytics
+        </a>
+        <a class="nav-item" href="timer.html">
+          <span>◎</span> Focus timer
+        </a>
+      </nav>
+
+      <span class="nav-caption second">YOUR SPACE</span>
+
+      <a class="nav-item" id="sideAdd" href="assignments.html#new">
+        <span>＋</span> New task
+      </a>
+
+      <div class="side-bottom">
+        <div class="little-sun">✦</div>
+        <strong>One step at a time.</strong>
+        <p>
+          Small progress adds up.<br>
+          You're doing amazing!
+        </p>
+      </div>
+    </aside>
+
+    <!-- ==================================
+         MAIN CONTENT
+    =================================== -->
+    <main class="main-area">
+
+      <!-- Top navigation -->
+      <header class="topbar">
+        <div class="breadcrumbs">
+          WORKSPACE <span>/</span> <b id="crumb">DASHBOARD</b>
+        </div>
+
+        <div class="top-right">
+          <span id="todayDate"></span>
+          <a class="btn btn-coral" id="topAdd" href="assignments.html#new">
+            ＋ Add task
+          </a>
+        </div>
+      </header>
+
+      <!-- ==================================
+           DASHBOARD
+      =================================== -->
+      <section class="page is-active" id="dashboard">
+
+        <div class="page-intro">
+          <div>
+            <p class="overline">YOUR LITTLE PRODUCTIVITY CORNER</p>
+            <h1>Dashboard<span class="period">.</span></h1>
+            <p class="muted">
+              A fresh start, a clear mind, and a little progress every day.
+            </p>
+          </div>
+          <span class="soft-label">✦ Make today count</span>
+        </div>
+
+        <div class="dashboard-layout">
+
+          <!-- Welcome section and calendar -->
+          <article class="welcome-panel">
+            <div class="welcome-copy">
+              <span class="glass-label">A LITTLE NOTE FOR YOU</span>
+              <h2 id="greeting">Good morning, Lisa!</h2>
+              <p>
+                Every small step is a step forward.
+                Let's make today a good one. ✨
+              </p>
+              <a class="btn btn-white" href="assignments.html">
+                Plan my day <span>↗</span>
+              </a>
+            </div>
+
+            <div class="calendar-panel">
+              <div class="calendar-head">
+                <strong id="monthName"></strong>
+                <span>✦</span>
+              </div>
+              <div class="calendar-grid" id="calendarGrid"></div>
+            </div>
+
+            <div class="welcome-deco deco-one"></div>
+            <div class="welcome-deco deco-two"></div>
+          </article>
+
+          <!-- Task section: today's tasks -->
+          <article class="surface today-panel">
+            <div class="section-top">
+              <h3>Today's tasks</h3>
+              <span class="tag peach-tag">TO DO</span>
+            </div>
+
+            <div id="todayTasks" class="today-list"></div>
+
+            <a class="inline-link" href="assignments.html">
+              View all assignments ↗
+            </a>
+          </article>
+
+          <!-- Dashboard card: weekly productivity -->
+          <article class="surface weekly-panel">
+            <div class="section-top">
+              <h3>Weekly productivity</h3>
+              <span class="tag">THIS WEEK</span>
+            </div>
+
+            <p class="micro-copy">
+              You're building wonderful habits 🌿
+            </p>
+
+            <div class="bar-chart" id="weeklyBars"></div>
+
+            <div class="chart-days">
+              <span>M</span><span>T</span><span>W</span>
+              <span>T</span><span>F</span><span>S</span><span>S</span>
+            </div>
+          </article>
+
+          <!-- Dashboard card: task performance -->
+          <article class="surface performance-panel">
+            <div class="section-top">
+              <h3>Task performance</h3>
+              <span class="tag">OVERVIEW</span>
+            </div>
+
+            <div class="donut-row">
+              <div class="donut" id="taskDonut">
+                <span>✦</span>
+              </div>
+
+              <div>
+                <strong class="big-green" id="doneRate">0%</strong>
+                <p class="micro-copy">Tasks completed</p>
+                <span class="mini-green">↗ Keep it going!</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Dashboard card: focus preview -->
+          <article class="focus-preview">
+            <div class="section-top">
+              <h3>Focus session</h3>
+              <span class="tag">POMODORO</span>
+            </div>
+
+            <div class="focus-preview-time" id="miniTime">25:00</div>
+            <p>One thing at a time.</p>
+
+            <a class="btn btn-coral" href="timer.html">
+              ▶ Start focusing
+            </a>
+          </article>
+
+          <!-- Dashboard card: focus history -->
+          <article class="surface history-panel">
+            <div class="section-top">
+              <h3>Your focus journey</h3>
+              <span class="tag">LAST 30 DAYS</span>
+            </div>
+
+            <p class="micro-copy">
+              A little consistency creates big change.
+            </p>
+
+            <div class="history-dots" id="historyDots"></div>
+
+            <div class="history-legend">
+              <span>Less focus</span>
+              <i></i><i></i><i></i><i></i>
+              <span>More focus</span>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>

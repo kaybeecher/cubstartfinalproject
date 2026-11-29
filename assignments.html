@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f49a61">
+
+  <title>Assignments · Sky Notes</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    a.nav-item, a.btn, a.inline-link { text-decoration: none; }
+    a.nav-item { display: flex; align-items: center; }
+    a.btn { display: inline-flex; align-items: center; justify-content: center; }
+  </style>
+
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <!-- ==================================
+         SIDEBAR / NAVIGATION BAR
+    =================================== -->
+    <aside class="sidebar">
+
+      <div class="brand">
+        <span class="brand-cloud">☁</span>
+        <div>
+          <strong>sky notes</strong>
+          <small>YOUR STUDY SPACE</small>
+        </div>
+      </div>
+
+      <span class="nav-caption">WORKSPACE</span>
+
+      <nav aria-label="Main navigation">
+        <a class="nav-item" href="dashboard.html">
+          <span>▦</span> Dashboard
+        </a>
+        <a class="nav-item selected" href="assignments.html">
+          <span>▤</span> Assignments
+        </a>
+        <a class="nav-item" href="progress.html">
+          <span>◷</span> Analytics
+        </a>
+        <a class="nav-item" href="timer.html">
+          <span>◎</span> Focus timer
+        </a>
+      </nav>
+
+      <span class="nav-caption second">YOUR SPACE</span>
+
+      <a class="nav-item" id="sideAdd" href="assignments.html#new">
+        <span>＋</span> New task
+      </a>
+
+      <div class="side-bottom">
+        <div class="little-sun">✦</div>
+        <strong>One step at a time.</strong>
+        <p>
+          Small progress adds up.<br>
+          You're doing amazing!
+        </p>
+      </div>
+    </aside>
+
+    <!-- ==================================
+         MAIN CONTENT
+    =================================== -->
+    <main class="main-area">
+
+      <!-- Top navigation -->
+      <header class="topbar">
+        <div class="breadcrumbs">
+          WORKSPACE <span>/</span> <b id="crumb">ASSIGNMENTS</b>
+        </div>
+
+        <div class="top-right">
+          <span id="todayDate"></span>
+          <a class="btn btn-coral" id="topAdd" href="assignments.html#new">
+            ＋ Add task
+          </a>
+        </div>
+      </header>
+
+      <!-- ==================================
+           ASSIGNMENTS
+      =================================== -->
+      <section class="page is-active" id="assignments">
+
+        <div class="page-intro">
+          <div>
+            <p class="overline">STAY ON TOP OF IT</p>
+            <h1>Assignments<span class="period">.</span></h1>
+            <p class="muted">
+              Your plans, beautifully organized. You've got this!
+            </p>
+          </div>
+
+          <button class="btn btn-coral" id="assignmentAdd">
+            ＋ New assignment
+          </button>
+        </div>
+
+        <!-- Assignment statistics -->
+        <div class="stat-grid">
+
+          <div class="stat-card stat-purple">
+            <span>Active tasks</span>
+            <strong id="activeStat">0</strong>
+            <small>On your plate</small>
+            <span class="stat-icon">✎</span>
+          </div>
+
+          <div class="stat-card stat-peach">
+            <span>To do</span>
+            <strong id="todoStat">0</strong>
+            <small>Ready when you are</small>
+            <span class="stat-icon">☼</span>
+          </div>
+
+          <div class="stat-card stat-mint">
+            <span>Completed</span>
+            <strong id="completeStat">0</strong>
+            <small>Look at you go!</small>
+            <span class="stat-icon">✓</span>
+          </div>
+
+          <div class="stat-card stat-blue">
+            <span>In progress</span>
+            <strong id="progressStat">0</strong>
+            <small>Keep up the momentum</small>
+            <span class="stat-icon">↗</span>
+          </div>
+
+        </div>
+
+        <div class="assignment-layout">
+
+          <!-- Task-list layout -->
+          <div class="board">
+
+            <div class="board-column board-todo">
+              <div class="board-heading">
+                <h3>To do <span id="todoCount">0</span></h3>
+                <span>○</span>
+              </div>
+
+              <div id="todoList" class="board-list"></div>
+
+              <button class="add-to-column" data-add="todo">
+                ＋ Add a task
+              </button>
+            </div>
+
+            <div class="board-column board-progress">
+              <div class="board-heading">
+                <h3>In progress <span id="progressCount">0</span></h3>
+                <span>◐</span>
+              </div>
+
+              <div id="progressList" class="board-list"></div>
+
+              <button class="add-to-column" data-add="progress">
+                ＋ Add a task
+              </button>
+            </div>
+
+            <div class="board-column board-done">
+              <div class="board-heading">
+                <h3>Completed <span id="doneCount">0</span></h3>
+                <span>✓</span>
+              </div>
+
+              <div id="doneList" class="board-list"></div>
+
+              <button class="add-to-column" data-add="done">
+                ＋ Add a task
+              </button>
+            </div>
+
+          </div>
+
+          <!-- Assignment sidebar -->
+          <aside class="board-aside">
+
+            <article class="surface">
+              <div class="section-top">
+                <h3>Coming up</h3>
+                <span class="tag">EVENTS</span>
+              </div>
+
+              <div class="event-row">
+                <span class="event-icon">☕</span>
+                <div>
+                  <strong>Study group</strong>
+                  <small>Wednesday · 2:00 PM</small>
+                </div>
+              </div>
+
+              <div class="event-row">
+                <span class="event-icon">✦</span>
+                <div>
+                  <strong>Project check-in</strong>
+                  <small>Friday · 11:00 AM</small>
+                </div>
+              </div>
+            </article>
+
+            <article class="quick-add">
+              <h3>Quick thought?</h3>
+              <p>Get it out of your head and onto your list.</p>
+
+              <input
+                id="quickTask"
+                placeholder="Add something to do..."
+                aria-label="Quick task"
+              >
+
+              <button class="btn btn-coral" id="quickAdd">
+                ＋ Add task
+              </button>
+            </article>
+
+          </aside>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================================
+       ASSIGNMENT FORM 
+  =================================== -->
+  <dialog id="taskDialog">
+
+    <form id="taskForm">
+
+      <div class="dialog-top">
+        <span class="tag peach-tag">
+          LET'S GET ORGANIZED
+        </span>
+
+        <button
+          type="button"
+          id="closeDialog"
+          aria-label="Close dialog"
+        >
+          ✕
+        </button>
+      </div>
+
+      <h2>
+        New assignment<span class="period">.</span>
+      </h2>
+
+      <p class="muted">
+        Give your next little win a name.
+      </p>
+
+      <!-- Assignment title -->
+      <label for="taskTitle">
+        Task name
+      </label>
+
+      <input
+        id="taskTitle"
+        type="text"
+        maxlength="120"
+        placeholder="e.g. Finish my design project"
+        required
+      >
+
+      <!-- Course -->
+      <label for="taskCourse">
+        Course or category
+      </label>
+
+      <input
+        id="taskCourse"
+        type="text"
+        maxlength="60"
+        placeholder="e.g. Design"
+      >
+
+      <!-- Deadline and estimated hours -->
+      <div class="task-form-grid">
+
+        <div>
+          <label for="taskDeadline">
+            Deadline
+          </label>
+
+          <input
+            id="taskDeadline"
+            type="date"
+            required
+          >
+        </div>
+
+        <div>
+          <label for="taskHours">
+            Estimated hours
+          </label>
+
+          <input
+            id="taskHours"
+            type="number"
+            min="0.25"
+            max="500"
+            step="0.25"
+            placeholder="e.g. 2"
+            required
+          >
+        </div>
+
+      </div>
+
+      <!-- Importance -->
+      <label for="taskImportance">
+        Importance
+      </label>
+
+      <select id="taskImportance" required>
+        <option value="low">Low</option>
+        <option value="medium" selected>Medium</option>
+        <option value="high">High</option>
+      </select>
+
+      <!-- Assignment status -->
+      <label for="taskStatus">
+        Status
+      </label>
+
+      <select id="taskStatus">
+        <option value="todo">To do</option>
+        <option value="progress">In progress</option>
+        <option value="done">Completed</option>
+      </select>
+
+      <!-- Form actions -->
+      <div class="dialog-buttons">
+
+        <button
+          type="button"
+          class="btn btn-outline"
+          id="cancelDialog"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="btn btn-coral"
+        >
+          Save task ↗
+        </button>
+
+      </div>
+
+    </form>
+  </dialog>
+
+</body>
+</html>
