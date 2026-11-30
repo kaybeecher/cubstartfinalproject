@@ -1,0 +1,14 @@
+{
+  "name": "sky-notes",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sky Notes – Student Productivity Dashboard",
+  "scripts": {
+    "firebase:deploy:rules": "npx -y firebase-tools@latest deploy --only firestore:rules",
+    "firebase:deploy:auth": "npx -y firebase-tools@latest deploy --only auth"
+  },
+  "dependencies": {
+    "firebase": "^11.10.0"
+  }
+}

@@ -1,0 +1,77 @@
+rules_version = '2';
+service cloud.firestore {
+  // ===============================================================
+  // Assumed Data Model
+  // ===============================================================
+  //
+  // Collection: assignments/{assignmentId}
+  // {
+  //   title: string (required, 1–200 chars)
+  //   course: string (optional empty, max 100 chars) — #taskCourse
+  //   deadline: timestamp (required)
+  //   estimatedHours: number (required, >= 0)
+  //   importance: string (required: "low" | "medium" | "high")
+  //   status: string (required: "todo" | "progress" | "done")
+  //   userId: string (required, must equal request.auth.uid)
+  //   createdAt: timestamp (required)
+  //   updatedAt: timestamp (required)
+  // }
+  //
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner() {
+      return isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    function isValidImportance(value) {
+      return value in ["low", "medium", "high"];
+    }
+
+    function isValidStatus(value) {
+      return value in ["todo", "progress", "done"];
+    }
+
+    function isValidAssignment(data) {
+      return data.keys().hasAll([
+          "title",
+          "course",
+          "deadline",
+          "estimatedHours",
+          "importance",
+          "status",
+          "userId",
+          "createdAt",
+          "updatedAt"
+        ])
+        && data.title is string
+        && data.title.size() > 0
+        && data.title.size() <= 200
+        && data.course is string
+        && data.course.size() <= 100
+        && data.deadline is timestamp
+        && data.estimatedHours is number
+        && data.estimatedHours >= 0
+        && isValidImportance(data.importance)
+        && isValidStatus(data.status)
+        && data.userId is string
+        && data.userId == request.auth.uid
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /assignments/{assignmentId} {
+      allow read: if isOwner();
+      allow create: if isSignedIn()
+        && isValidAssignment(request.resource.data)
+        && request.resource.data.userId == request.auth.uid;
+      allow update: if isOwner()
+        && isValidAssignment(request.resource.data)
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isOwner();
+    }
+  }
+}
