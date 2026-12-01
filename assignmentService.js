@@ -8,7 +8,7 @@ import {
   serverTimestamp,
   updateDoc,
   where,
-} from "firebase/firestore";
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { auth, db } from "./firebaseConfig.js";
 
 const ASSIGNMENTS_COLLECTION = "assignments";
