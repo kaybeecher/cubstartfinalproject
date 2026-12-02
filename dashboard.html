@@ -130,13 +130,40 @@
               </a>
             </div>
 
-            <div class="calendar-panel">
+            
+            <div class="calendar-panel google-mini-calendar">
+            
               <div class="calendar-head">
-                <strong id="monthName"></strong>
-                <span>✦</span>
+                <strong id="monthName">December 2026</strong>
+            
+                <div class="month-controls">
+                  <button id="prevMonth" type="button"
+                          aria-label="Previous month">‹</button>
+                  <button id="nextMonth" type="button"
+                          aria-label="Next month">›</button>
+                </div>
               </div>
+            
               <div class="calendar-grid" id="calendarGrid"></div>
+            
+              <button
+                id="connectCalendar"
+                class="calendar-connect"
+                type="button">
+                Connect Google Calendar
+              </button>
+            
+              <p id="calendarStatus" class="calendar-status">
+                Connect to view your events.
+              </p>
+            
+              <div id="calendarEvents"
+                   class="calendar-events"
+                   aria-live="polite">
+              </div>
+            
             </div>
+
 
             <div class="welcome-deco deco-one"></div>
             <div class="welcome-deco deco-two"></div>
