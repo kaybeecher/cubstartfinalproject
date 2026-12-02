@@ -239,5 +239,32 @@
     </main>
   </div>
 <script type="module" src="greeting.js"></script>
+  
+<script>
+(function () {
+  function refreshDate() {
+    const date = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Los_Angeles",
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    }).format(new Date());
+
+    const dashboardDate = document.getElementById("dashboardDate");
+    const todayDate = document.getElementById("todayDate");
+
+    if (dashboardDate) dashboardDate.textContent = date;
+    if (todayDate) todayDate.textContent = date;
+  }
+
+  refreshDate();
+  setInterval(refreshDate, 60000);
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) refreshDate();
+  });
+})();
+</script>
 </body>
 </html>
