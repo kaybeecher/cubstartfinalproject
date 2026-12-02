@@ -1,0 +1,155 @@
+
+.calendar-panel.google-mini-calendar {
+  width: 100%;
+  min-width: 0;
+  max-width: 360px;
+  box-sizing: border-box;
+  padding: 16px;
+  background: #fffdfb;
+  border-radius: 18px;
+  position: relative;
+  z-index: 1;
+}
+
+.google-mini-calendar .calendar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.google-mini-calendar .calendar-head strong {
+  color: #684e49;
+  font-size: 15px;
+}
+
+.google-mini-calendar .month-controls {
+  display: flex;
+  gap: 5px;
+}
+
+.google-mini-calendar button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.google-mini-calendar .month-controls button {
+  border: 0;
+  background: #fff0eb;
+  color: #ad7062;
+  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+}
+
+.google-mini-calendar .calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.google-mini-calendar .weekday {
+  font-size: 10px;
+  text-align: center;
+  color: #aa8c85;
+  padding: 5px 0;
+}
+
+.google-mini-calendar .calendar-day {
+  position: relative;
+  min-width: 0;
+  min-height: 33px;
+  padding: 4px 0 9px;
+  border: 0;
+  background: transparent;
+  border-radius: 9px;
+  color: #624b46;
+  font-size: 11px;
+}
+
+.google-mini-calendar .calendar-day:hover {
+  background: #fff0eb;
+}
+
+.google-mini-calendar .calendar-day.today {
+  outline: 1px solid #e9a08d;
+}
+
+.google-mini-calendar .calendar-day.selected {
+  background: #edaa98;
+  color: white;
+}
+
+.google-mini-calendar .calendar-day.has-events::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: #db8773;
+  border-radius: 50%;
+  bottom: 4px;
+  left: calc(50% - 2.5px);
+}
+
+.google-mini-calendar .calendar-day.selected.has-events::after {
+  background: white;
+}
+
+.google-mini-calendar .calendar-day:disabled {
+  cursor: default;
+}
+
+.google-mini-calendar .calendar-connect {
+  width: 100%;
+  border: 1px solid #efc8bd;
+  background: #fff3ee;
+  color: #a96859;
+  border-radius: 10px;
+  padding: 8px;
+  margin-top: 10px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.google-mini-calendar .calendar-status {
+  color: #947a73;
+  font-size: 10px;
+  line-height: 1.4;
+  margin: 8px 0 0;
+}
+
+.google-mini-calendar .calendar-events {
+  max-height: 100px;
+  overflow-y: auto;
+  margin-top: 10px;
+  border-top: 1px solid #f2e5df;
+  padding-top: 8px;
+}
+
+.google-mini-calendar .calendar-events-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #775b54;
+  margin-bottom: 6px;
+}
+
+.google-mini-calendar .event-item {
+  font-size: 11px;
+  color: #725b54;
+  padding: 5px 0 5px 8px;
+  border-left: 3px solid #e9a08d;
+  margin-bottom: 6px;
+  overflow-wrap: anywhere;
+}
+
+.google-mini-calendar .event-item small {
+  display: block;
+  color: #a48b83;
+}
+
+@media (max-width: 700px) {
+  .calendar-panel.google-mini-calendar {
+    max-width: 100%;
+  }
+}
