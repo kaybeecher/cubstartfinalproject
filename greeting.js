@@ -46,25 +46,26 @@ document.addEventListener("visibilitychange", () => {
   if (!document.hidden) updateGreeting();
 });
 
-function updatePacificDate() {
-  const dateElement = document.getElementById("todayDate");
-  if (!dateElement) return;
 
-  const now = new Date();
-
-  dateElement.textContent = new Intl.DateTimeFormat("en-US", {
+function updateDashboardDate() {
+  const formattedDate = new Intl.DateTimeFormat("en-US", {
     timeZone: "America/Los_Angeles",
     weekday: "long",
     month: "long",
     day: "numeric",
     year: "numeric"
-  }).format(now);
+  }).format(new Date());
+
+  const dateElement = document.getElementById("dashboardDate");
+  const topDate = document.getElementById("todayDate");
+
+  if (dateElement) dateElement.textContent = formattedDate;
+  if (topDate) topDate.textContent = formattedDate;
 }
 
-updatePacificDate();
-
-setInterval(updatePacificDate, 60 * 1000);
+updateDashboardDate();
+setInterval(updateDashboardDate, 60000);
 
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) updatePacificDate();
+  if (!document.hidden) updateDashboardDate();
 });
