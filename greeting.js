@@ -45,3 +45,26 @@ setInterval(updateGreeting, 60 * 1000);
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) updateGreeting();
 });
+
+function updatePacificDate() {
+  const dateElement = document.getElementById("todayDate");
+  if (!dateElement) return;
+
+  const now = new Date();
+
+  dateElement.textContent = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Los_Angeles",
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    year: "numeric"
+  }).format(now);
+}
+
+updatePacificDate();
+
+setInterval(updatePacificDate, 60 * 1000);
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) updatePacificDate();
+});
