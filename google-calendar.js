@@ -227,6 +227,11 @@ async function loadCalendarEvents() {
           connectButton.textContent = "Reconnect Google Calendar";
           throw new Error("Your session expired. Please reconnect.");
         }
+        if (response.status === 403) {
+          throw new Error(
+            "Calendar API blocked. Enable Google Calendar API and add this site as an Authorized JavaScript origin for the OAuth client."
+          );
+        }
         throw new Error("Calendar request failed: " + response.status);
       }
 
@@ -261,9 +266,13 @@ function connectGoogleCalendar() {
 }
 
 function initializeGoogleCalendar() {
+  if (tokenClient) return;
+
   if (!window.google?.accounts?.oauth2) {
-    calendarStatus.textContent =
-      "Google authorization could not load. Refresh the page.";
+    if (calendarStatus) {
+      calendarStatus.textContent =
+        "Google authorization could not load. Refresh the page.";
+    }
     return;
   }
 
@@ -278,14 +287,20 @@ function initializeGoogleCalendar() {
       }
 
       accessToken = response.access_token;
-      connectButton.hidden = true;
+      if (connectButton) connectButton.hidden = true;
       loadCalendarEvents();
     },
-    error_callback: () => {
-      calendarStatus.textContent =
-        "Google authorization was closed or could not start.";
+    error_callback: (error) => {
+      const detail = error?.type || error?.message || "";
+      calendarStatus.textContent = detail
+        ? "Google authorization failed: " + detail
+        : "Google authorization was closed or could not start.";
     }
   });
+
+  if (calendarStatus && calendarStatus.textContent.includes("could not load")) {
+    calendarStatus.textContent = "Connect to view your events.";
+  }
 }
 
 document.getElementById("prevMonth")?.addEventListener(
@@ -336,7 +351,4 @@ connectButton?.addEventListener(
 renderCalendar();
 
 window.initializeGoogleCalendar = initializeGoogleCalendar;
-
-if (window.google?.accounts?.oauth2) {
-  initializeGoogleCalendar();
-}
+initializeGoogleCalendar();
