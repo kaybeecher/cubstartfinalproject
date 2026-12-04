@@ -1,10 +1,5 @@
-// =========================================
-// SKY NOTES — ASSIGNMENTS + DASHBOARD TASKS (Daniel)
-// =========================================
-// Connects assignments.html (task board) and dashboard.html (today's
-// tasks, task performance) to the assignment functions.
-// Data is saved in Firebase through Travis's assignmentService.js.
-// The user must be signed in (Google sign-in on login.html).
+// assignments board + dashboard tasks
+// data goes through assignmentService.js (firebase), user needs to be logged in
 
 import {
   getAssignments,
@@ -16,8 +11,7 @@ import { auth } from "./firebaseConfig.js";
 import { onAuthStateChanged } from
   "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-// Firebase needs a moment to remember who is signed in when a page opens.
-// This waits for that answer: it gives back the user, or null if nobody is signed in.
+// wait for firebase to know who's logged in (null if nobody)
 function waitForUser() {
   return new Promise((resolve) => {
     const stop = onAuthStateChanged(auth, (user) => {
@@ -29,7 +23,7 @@ function waitForUser() {
 
 const user = await waitForUser();
 
-// ---------- 1. Find the HTML elements we need ----------
+// elements
 const lists = {
   todo: document.getElementById("todoList"),
   progress: document.getElementById("progressList"),
@@ -45,14 +39,11 @@ const counts = {
 const dialog = document.getElementById("taskDialog");
 const form = document.getElementById("taskForm");
 
-// This file is also loaded on other pages. If the task board is not
-// on this page, we stop here so nothing crashes.
+// script.js is loaded on every page, only run the board stuff on assignments.html
 const isAssignmentsPage = lists.todo !== null;
 
-// ---------- 2. Small helpers ----------
-
-// Firebase gives back a Timestamp, the fake service gives back a string.
-// This turns both into a normal JavaScript Date.
+// helpers
+// firebase returns a Timestamp, turn it into a normal Date
 function toDate(deadline) {
   if (!deadline) return null;
   if (typeof deadline.toDate === "function") return deadline.toDate();
@@ -65,7 +56,7 @@ function formatDate(deadline) {
   return date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
 }
 
-// Today's date as "YYYY-MM-DD" (the format of <input type="date">)
+// today as YYYY-MM-DD
 function todayString() {
   const now = new Date();
   const month = String(now.getMonth() + 1).padStart(2, "0");
@@ -73,20 +64,17 @@ function todayString() {
   return `${now.getFullYear()}-${month}-${day}`;
 }
 
-// ---------- 3. Build one task card ----------
+// one card for one assignment
 function createCard(assignment) {
   const card = document.createElement("div");
   card.className = "task-card";
 
-  // Title
   const title = document.createElement("strong");
   title.textContent = assignment.title;
 
-  // Course
   const course = document.createElement("small");
   course.textContent = assignment.course;
 
-  // Little tags: deadline, hours, importance
   const meta = document.createElement("div");
   meta.className = "task-meta";
 
@@ -102,7 +90,7 @@ function createCard(assignment) {
 
   meta.append(due, hours, importance);
 
-  // Status menu: changing it moves the card to another column
+  // changing the status moves the card to another column
   const select = document.createElement("select");
   const options = [
     ["todo", "To do"],
@@ -122,7 +110,6 @@ function createCard(assignment) {
     await render();
   });
 
-  // Delete button
   const remove = document.createElement("button");
   remove.type = "button";
   remove.textContent = "Delete";
@@ -138,16 +125,14 @@ function createCard(assignment) {
   return card;
 }
 
-// ---------- 4. Show every assignment in the right column ----------
+// redraw the whole board
 async function render() {
   const assignments = await getAssignments();
 
-  // Empty the three columns first
   for (const list of Object.values(lists)) {
     list.replaceChildren();
   }
 
-  // Put each assignment in its column
   for (const assignment of assignments) {
     const list = lists[assignment.status];
     if (list) {
@@ -155,7 +140,7 @@ async function render() {
     }
   }
 
-  // Update the numbers
+  // counters
   const todo = assignments.filter((a) => a.status === "todo").length;
   const progress = assignments.filter((a) => a.status === "progress").length;
   const done = assignments.filter((a) => a.status === "done").length;
@@ -170,7 +155,7 @@ async function render() {
   document.getElementById("activeStat").textContent = todo + progress;
 }
 
-// ---------- 5. Open and close the "New assignment" form ----------
+// form
 function openForm(status = "todo") {
   form.reset();
   document.getElementById("taskStatus").value = status;
@@ -181,15 +166,14 @@ function closeForm() {
   dialog.close();
 }
 
-// ---------- 6. Save a new assignment from the form ----------
 async function handleSubmit(event) {
-  event.preventDefault(); // stop the page from reloading
+  event.preventDefault();
 
   await addAssignment({
     title: document.getElementById("taskTitle").value,
     course: document.getElementById("taskCourse").value,
     deadline: new Date(document.getElementById("taskDeadline").value + "T12:00:00"),
-    estimatedHours: document.getElementById("taskHours").value, // taskHours -> estimatedHours
+    estimatedHours: document.getElementById("taskHours").value,
     importance: document.getElementById("taskImportance").value,
     status: document.getElementById("taskStatus").value
   });
@@ -198,7 +182,7 @@ async function handleSubmit(event) {
   await render();
 }
 
-// ---------- 7. Quick add (sidebar box) ----------
+// quick add box
 async function handleQuickAdd() {
   const input = document.getElementById("quickTask");
   const title = input.value.trim();
@@ -217,16 +201,15 @@ async function handleQuickAdd() {
   await render();
 }
 
-// ---------- 8. Connect the buttons ----------
 if (isAssignmentsPage && !user) {
-  // Nobody is signed in: the task board can't load, so go to the login page
+  // not logged in -> login page
   window.location.href = "login.html";
 }
 
 if (isAssignmentsPage && user) {
   document.getElementById("assignmentAdd").addEventListener("click", () => openForm());
 
-  // The three "+ Add a task" buttons, one per column
+  // "+ Add a task" under each column
   for (const button of document.querySelectorAll("[data-add]")) {
     button.addEventListener("click", () => openForm(button.dataset.add));
   }
@@ -237,7 +220,7 @@ if (isAssignmentsPage && user) {
 
   document.getElementById("quickAdd").addEventListener("click", handleQuickAdd);
 
-  // "New task" links from other pages arrive as assignments.html#new
+  // links from other pages go to assignments.html#new
   if (window.location.hash === "#new") {
     openForm();
   }
@@ -245,14 +228,11 @@ if (isAssignmentsPage && user) {
   render();
 }
 
-// =========================================
-// DASHBOARD: today's tasks + task performance
-// =========================================
+// ===== dashboard =====
 
 const todayList = document.getElementById("todayTasks");
 const isDashboardPage = todayList !== null;
 
-// Same day? (compares year, month and day, ignores the hour)
 function isSameDay(a, b) {
   return a.toDateString() === b.toDateString();
 }
@@ -261,14 +241,12 @@ async function renderDashboard() {
   const assignments = await getAssignments();
   const now = new Date();
 
-  // ---------- Today's tasks ----------
-  // Tasks not finished yet, earliest deadline first
+  // today's tasks: not done yet, sorted by deadline
   const notDone = assignments
     .filter((a) => a.status !== "done")
     .sort((a, b) => toDate(a.deadline) - toDate(b.deadline));
 
-  // Tasks due today (or already late). If there are none,
-  // show the next upcoming ones so the panel is never empty.
+  // due today or late, otherwise just show the next ones
   const dueToday = notDone.filter((a) => {
     const date = toDate(a.deadline);
     return isSameDay(date, now) || date < now;
@@ -288,7 +266,6 @@ async function renderDashboard() {
     const row = document.createElement("label");
     row.className = "today-task";
 
-    // Ticking the box marks the assignment as completed
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
     checkbox.addEventListener("change", async () => {
@@ -303,14 +280,13 @@ async function renderDashboard() {
     todayList.append(row);
   }
 
-  // ---------- Task performance (donut) ----------
+  // % done for the donut
   const total = assignments.length;
   const done = assignments.filter((a) => a.status === "done").length;
   const percent = total === 0 ? 0 : Math.round((done / total) * 100);
 
   document.getElementById("doneRate").textContent = percent + "%";
 
-  // The donut is a CSS conic-gradient: green part = percent completed
   document.getElementById("taskDonut").style.background =
     `conic-gradient(var(--green) 0 ${percent}%, #f7eae5 0 100%)`;
 }
