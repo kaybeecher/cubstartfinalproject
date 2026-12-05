@@ -5,6 +5,8 @@ const CLIENT_ID =
 const CALENDAR_SCOPE =
   "https://www.googleapis.com/auth/calendar.events.readonly";
 
+const TOKEN_STORAGE_KEY = "skyNotesGoogleCalendarToken";
+
 const monthLabel = document.getElementById("monthName");
 const calendarGrid = document.getElementById("calendarGrid");
 const eventList = document.getElementById("calendarEvents");
@@ -24,6 +26,50 @@ let events = [];
 let accessToken = null;
 let tokenClient = null;
 let requestNumber = 0;
+
+function saveAccessToken(token, expiresInSeconds) {
+  const expiresAt = Date.now() + (Number(expiresInSeconds) || 3600) * 1000;
+  sessionStorage.setItem(
+    TOKEN_STORAGE_KEY,
+    JSON.stringify({ token, expiresAt })
+  );
+}
+
+function clearAccessToken() {
+  accessToken = null;
+  sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+}
+
+function restoreAccessToken() {
+  try {
+    const raw = sessionStorage.getItem(TOKEN_STORAGE_KEY);
+    if (!raw) return null;
+
+    const saved = JSON.parse(raw);
+    if (!saved?.token || !saved?.expiresAt) {
+      clearAccessToken();
+      return null;
+    }
+
+    // Refresh a minute early so we don't use an almost-expired token.
+    if (Date.now() >= saved.expiresAt - 60_000) {
+      clearAccessToken();
+      return null;
+    }
+
+    return saved.token;
+  } catch {
+    clearAccessToken();
+    return null;
+  }
+}
+
+function markCalendarConnected() {
+  if (connectButton) connectButton.hidden = true;
+  if (calendarStatus) {
+    calendarStatus.textContent = "Connected to Google Calendar";
+  }
+}
 
 const dateKey = (date) => {
   const y = date.getFullYear();
@@ -222,9 +268,11 @@ async function loadCalendarEvents() {
 
       if (!response.ok) {
         if (response.status === 401) {
-          accessToken = null;
-          connectButton.hidden = false;
-          connectButton.textContent = "Reconnect Google Calendar";
+          clearAccessToken();
+          if (connectButton) {
+            connectButton.hidden = false;
+            connectButton.textContent = "Reconnect Google Calendar";
+          }
           throw new Error("Your session expired. Please reconnect.");
         }
         if (response.status === 403) {
@@ -265,11 +313,24 @@ function connectGoogleCalendar() {
   });
 }
 
+function restoreSavedCalendarSession() {
+  if (accessToken) return;
+
+  const savedToken = restoreAccessToken();
+  if (!savedToken) return;
+
+  accessToken = savedToken;
+  markCalendarConnected();
+  loadCalendarEvents();
+}
+
 function initializeGoogleCalendar() {
+  restoreSavedCalendarSession();
+
   if (tokenClient) return;
 
   if (!window.google?.accounts?.oauth2) {
-    if (calendarStatus) {
+    if (calendarStatus && !accessToken) {
       calendarStatus.textContent =
         "Google authorization could not load. Refresh the page.";
     }
@@ -287,7 +348,8 @@ function initializeGoogleCalendar() {
       }
 
       accessToken = response.access_token;
-      if (connectButton) connectButton.hidden = true;
+      saveAccessToken(response.access_token, response.expires_in);
+      markCalendarConnected();
       loadCalendarEvents();
     },
     error_callback: (error) => {
@@ -298,7 +360,11 @@ function initializeGoogleCalendar() {
     }
   });
 
-  if (calendarStatus && calendarStatus.textContent.includes("could not load")) {
+  if (
+    calendarStatus &&
+    !accessToken &&
+    calendarStatus.textContent.includes("could not load")
+  ) {
     calendarStatus.textContent = "Connect to view your events.";
   }
 }
