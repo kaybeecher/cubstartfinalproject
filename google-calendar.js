@@ -317,9 +317,9 @@ function connectGoogleCalendar() {
     return;
   }
 
-  tokenClient.requestAccessToken({
-    prompt: accessToken ? "" : "consent"
-  });
+  // Empty prompt reuses prior consent when possible instead of forcing
+  // Google sign-in every time.
+  tokenClient.requestAccessToken({ prompt: "" });
 }
 
 function restoreSavedCalendarSession() {
