@@ -171,18 +171,39 @@
             <div class="welcome-deco deco-two"></div>
           </article>
 
-          <!-- Task section: today's tasks -->
+          
+          <!-- Task section: Today's tasks -->
           <article class="surface today-panel">
+          
             <div class="section-top">
-              <h3>Today's tasks</h3>
+              <div>
+                <p class="today-overline">YOUR DAILY PLAN</p>
+                <h3>Today's tasks</h3>
+              </div>
               <span class="tag peach-tag">TO DO</span>
             </div>
-
+          
+            <p class="today-subtitle">
+              One little step at a time.
+            </p>
+          
+            <!-- Actual tasks from Firebase -->
             <div id="todayTasks" class="today-list"></div>
-
+          
+            <!-- Decorative motivation section -->
+            <div class="today-reminder">
+              <span class="today-reminder-icon">✦</span>
+              <strong>A little progress counts.</strong>
+              <p>
+                Pick one task, get started,
+                and let the rest follow.
+              </p>
+            </div>
+          
             <a class="inline-link" href="assignments.html">
               View all assignments ↗
             </a>
+          
           </article>
 
           <!-- Dashboard card: weekly productivity -->
