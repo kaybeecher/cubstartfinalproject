@@ -1248,3 +1248,152 @@ dialog select {
     scroll-behavior: auto !important;
   }
 }
+
+/* =========================================
+   SKY NOTES — TODAY'S TASKS REDESIGN
+   ========================================= */
+
+/* Main card */
+#dashboard .today-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 270px;
+  padding: 24px 22px;
+  border-radius: 20px;
+  background: linear-gradient(
+    160deg,
+    #ffffff 0%,
+    #fffbf9 100%
+  );
+  border: 1px solid #f4e6e2;
+  box-shadow: 0 10px 28px rgba(130, 78, 72, 0.06);
+}
+
+/* Heading */
+#dashboard .today-panel .section-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+#dashboard .today-panel .section-top h3 {
+  color: #4a3b3f;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Pastel category label */
+#dashboard .today-panel .tag {
+  background: #fff0e8;
+  color: #d98982;
+  border-radius: 30px;
+  padding: 7px 12px;
+  font-size: 10px;
+  letter-spacing: 0.7px;
+}
+
+/* Task list fills available space */
+#dashboard .today-list {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  margin-top: 0;
+  gap: 10px;
+}
+
+/* Empty task state */
+#dashboard .today-list > .micro-copy {
+  margin: auto 0;
+  padding: 28px 15px;
+  background: #fff4f0;
+  border: 1px dashed #f1d8d0;
+  border-radius: 16px;
+  text-align: center;
+  color: #956f6a;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Decorative icon above empty message */
+#dashboard .today-list > .micro-copy::before {
+  content: "✦";
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: #ffe5dd;
+  color: #de9589;
+  font-size: 30px;
+}
+
+/* Supporting empty-state message */
+#dashboard .today-list > .micro-copy::after {
+  content: "A little breathing room in your day.";
+  display: block;
+  margin-top: 7px;
+  color: #b59b99;
+  font-size: 11px;
+}
+
+/* Individual tasks */
+#dashboard .today-task {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 14px 12px;
+  border: 1px solid #f2e5e0;
+  border-radius: 12px;
+  background: #fff9f6;
+  color: #604f53;
+  font-size: 12px;
+  line-height: 1.5;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+#dashboard .today-task:hover {
+  background: #fff1eb;
+  border-color: #edc7ba;
+}
+
+#dashboard .today-task input {
+  margin-top: 3px;
+  accent-color: #ea9386;
+}
+
+#dashboard .today-task span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-overflow: initial;
+}
+
+/* Bottom action button */
+#dashboard .today-panel .inline-link {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  padding: 13px 12px;
+  border-radius: 12px;
+  background: #f08f83;
+  color: #ffffff;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 0.2s, transform 0.2s;
+}
+
+#dashboard .today-panel .inline-link:hover {
+  background: #df8178;
+  transform: translateY(-1px);
+}
+
+/* Responsive layout */
+@media (max-width: 600px) {
+  #dashboard .today-panel {
+    padding: 20px;
+    min-height: 310px;
+  }
+}
