@@ -1,5 +1,3 @@
-// Live Sky Notes Analytics + dashboard focus visualizations.
-// Works with the unmodified progress.html and dashboard.html DOM.
 import { auth } from "./firebaseConfig.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getAssignments } from "./assignmentService.js";
