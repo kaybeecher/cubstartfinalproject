@@ -2,6 +2,9 @@
 import { auth } from './firebaseConfig.js';
 import {
   GoogleAuthProvider,
+  browserLocalPersistence,
+  onAuthStateChanged,
+  setPersistence,
   signInWithPopup
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 
@@ -10,11 +13,19 @@ const provider = new GoogleAuthProvider();
 const googleButton = document.getElementById('googleSignIn');
 const errorText = document.getElementById('loginError');
 
+// If the user is already signed in, skip the login screen.
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    window.location.replace('dashboard.html');
+  }
+});
+
 googleButton.addEventListener('click', async () => {
   googleButton.disabled = true;
   errorText.textContent = '';
 
   try {
+    await setPersistence(auth, browserLocalPersistence);
     await signInWithPopup(auth, provider);
     window.location.href = 'dashboard.html';
   } catch (error) {

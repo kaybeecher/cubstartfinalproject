@@ -1,9 +1,12 @@
 
 import { auth } from "./firebaseConfig.js";
-import { onAuthStateChanged } from
-  "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const greetingElement = document.getElementById("greeting");
+const authNavLink = document.getElementById("authNavLink");
 
 function getPacificHour() {
   const pacificTime = new Intl.DateTimeFormat("en-US", {
@@ -35,9 +38,28 @@ function updateGreeting() {
   greetingElement.textContent = `${getGreeting()}, ${name}!`;
 }
 
+function updateAuthNav() {
+  if (!authNavLink) return;
+
+  if (currentUser) {
+    authNavLink.href = "#";
+    authNavLink.innerHTML = "<span>↩</span> Sign out";
+    authNavLink.onclick = async (event) => {
+      event.preventDefault();
+      await signOut(auth);
+      window.location.href = "login.html";
+    };
+  } else {
+    authNavLink.href = "login.html";
+    authNavLink.innerHTML = "<span>↪</span> Sign in";
+    authNavLink.onclick = null;
+  }
+}
+
 onAuthStateChanged(auth, (user) => {
   currentUser = user;
   updateGreeting();
+  updateAuthNav();
 });
 
 setInterval(updateGreeting, 60 * 1000);
