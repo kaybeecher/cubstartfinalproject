@@ -301,3 +301,10 @@ if (isDashboardPage && !user) {
   message.innerHTML = '<a href="login.html">Sign in</a> to see your tasks.';
   todayList.replaceChildren(message);
 }
+if (document.getElementById("analytics") || document.getElementById("dashboard")) {
+  import("./analytics.js").catch((error) => console.error("Analytics failed to load:", error));
+}
+if (document.getElementById("focus")) {
+  import("./focusTimer.js").catch((error) => console.error("Focus timer failed to load:", error));
+}
+
