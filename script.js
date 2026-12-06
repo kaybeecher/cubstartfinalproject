@@ -8,20 +8,10 @@ import {
   deleteAssignment
 } from "./assignmentService.js";
 import { auth } from "./firebaseConfig.js";
-import { onAuthStateChanged } from
-  "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-// wait for firebase to know who's logged in (null if nobody)
-function waitForUser() {
-  return new Promise((resolve) => {
-    const stop = onAuthStateChanged(auth, (user) => {
-      stop();
-      resolve(user);
-    });
-  });
-}
-
-const user = await waitForUser();
+// Wait until Firebase finishes restoring any saved login from local storage.
+await auth.authStateReady();
+const user = auth.currentUser;
 
 // elements
 const lists = {
