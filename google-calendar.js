@@ -29,20 +29,25 @@ let requestNumber = 0;
 
 function saveAccessToken(token, expiresInSeconds) {
   const expiresAt = Date.now() + (Number(expiresInSeconds) || 3600) * 1000;
-  sessionStorage.setItem(
+  // localStorage survives page switches and tab reopens (until token expires).
+  localStorage.setItem(
     TOKEN_STORAGE_KEY,
     JSON.stringify({ token, expiresAt })
   );
+  sessionStorage.removeItem(TOKEN_STORAGE_KEY);
 }
 
 function clearAccessToken() {
   accessToken = null;
+  localStorage.removeItem(TOKEN_STORAGE_KEY);
   sessionStorage.removeItem(TOKEN_STORAGE_KEY);
 }
 
 function restoreAccessToken() {
   try {
-    const raw = sessionStorage.getItem(TOKEN_STORAGE_KEY);
+    const raw =
+      localStorage.getItem(TOKEN_STORAGE_KEY) ||
+      sessionStorage.getItem(TOKEN_STORAGE_KEY);
     if (!raw) return null;
 
     const saved = JSON.parse(raw);
@@ -56,6 +61,10 @@ function restoreAccessToken() {
       clearAccessToken();
       return null;
     }
+
+    // Migrate older sessionStorage saves into localStorage.
+    localStorage.setItem(TOKEN_STORAGE_KEY, raw);
+    sessionStorage.removeItem(TOKEN_STORAGE_KEY);
 
     return saved.token;
   } catch {
