@@ -220,7 +220,8 @@ cubstartfinalproject/
 └── README.md                 # Project documentation
 ```
 
----
+## 😀 Teammates
+Lisa Liu (webpage interface), Travis Mitchell(backend integration), Daniel Duo(javascript interactivity)
 
 ## 🌱 What's Next
 
@@ -234,18 +235,6 @@ Sky Notes is an evolving project. Ideas for future improvements include:
 - Adding more ways to celebrate milestones and maintain healthy study routines
 
 Each new feature should make the workspace more helpful without making it more complicated.
-
----
-
-## 👩🏻‍💻 About the Creator
-
-**Qingyang (Lisa) Liu**  
-UC Berkeley · Applied Mathematics & Physics  
-Interests in education, software development, data, and design
-
-Sky Notes grew out of an interest in combining technology with the everyday experience of learning. It is an opportunity to explore how small design decisions and useful software tools can make studying feel more organized, accessible, and encouraging.
-
----
 
 ## ✦ Version
 
