@@ -2,8 +2,6 @@
 import { auth } from './firebaseConfig.js';
 import {
   GoogleAuthProvider,
-  browserLocalPersistence,
-  setPersistence,
   signInWithPopup
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 
@@ -17,15 +15,13 @@ googleButton.addEventListener('click', async () => {
   errorText.textContent = '';
 
   try {
-    await auth.authStateReady();
-
     // Already signed in — go to the app instead of opening Google again.
+    await auth.authStateReady();
     if (auth.currentUser) {
       window.location.href = 'dashboard.html';
       return;
     }
 
-    await setPersistence(auth, browserLocalPersistence);
     await signInWithPopup(auth, provider);
     window.location.href = 'dashboard.html';
   } catch (error) {
