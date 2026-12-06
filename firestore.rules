@@ -1,22 +1,5 @@
 rules_version = '2';
 service cloud.firestore {
-  // ===============================================================
-  // Assumed Data Model
-  // ===============================================================
-  //
-  // Collection: assignments/{assignmentId}
-  // {
-  //   title: string (required, 1–200 chars)
-  //   course: string (optional empty, max 100 chars) — #taskCourse
-  //   deadline: timestamp (required)
-  //   estimatedHours: number (required, >= 0)
-  //   importance: string (required: "low" | "medium" | "high")
-  //   status: string (required: "todo" | "progress" | "done")
-  //   userId: string (required, must equal request.auth.uid)
-  //   createdAt: timestamp (required)
-  //   updatedAt: timestamp (required)
-  // }
-  //
   match /databases/{database}/documents {
     function isSignedIn() {
       return request.auth != null;
@@ -36,15 +19,8 @@ service cloud.firestore {
 
     function isValidAssignment(data) {
       return data.keys().hasAll([
-          "title",
-          "course",
-          "deadline",
-          "estimatedHours",
-          "importance",
-          "status",
-          "userId",
-          "createdAt",
-          "updatedAt"
+          "title", "course", "deadline", "estimatedHours", "importance",
+          "status", "userId", "createdAt", "updatedAt"
         ])
         && data.title is string
         && data.title.size() > 0
@@ -62,6 +38,7 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    // Existing assignments: unchanged ownership and validation behavior.
     match /assignments/{assignmentId} {
       allow read: if isOwner();
       allow create: if isSignedIn()
@@ -72,6 +49,28 @@ service cloud.firestore {
         && request.resource.data.userId == resource.data.userId
         && request.resource.data.createdAt == resource.data.createdAt;
       allow delete: if isOwner();
+    }
+
+    // NEW: Only signed-in users can create/read their own completed sessions.
+    match /focusSessions/{sessionId} {
+      allow read: if isOwner();
+      allow create: if isSignedIn()
+        && request.resource.data.keys().hasOnly([
+          "userId", "mode", "startedAt", "endedAt", "durationMinutes", "createdAt"
+        ])
+        && request.resource.data.keys().hasAll([
+          "userId", "mode", "startedAt", "endedAt", "durationMinutes", "createdAt"
+        ])
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.mode == "focus"
+        && request.resource.data.startedAt is timestamp
+        && request.resource.data.endedAt is timestamp
+        && request.resource.data.endedAt >= request.resource.data.startedAt
+        && request.resource.data.durationMinutes is number
+        && request.resource.data.durationMinutes > 0
+        && request.resource.data.durationMinutes <= 180
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
     }
   }
 }
