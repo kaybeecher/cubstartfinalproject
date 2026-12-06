@@ -1,11 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {
-  browserLocalPersistence,
-  getAuth,
-  indexedDBLocalPersistence,
-  initializeAuth,
-  setPersistence,
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 // Sky Notes web app — cubstart-final-project-d3ea6
@@ -20,22 +14,7 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
-
-let auth;
-try {
-  // Prefer durable browser storage so login survives page switches.
-  auth = initializeAuth(app, {
-    persistence: [indexedDBLocalPersistence, browserLocalPersistence],
-  });
-} catch {
-  auth = getAuth(app);
-}
-
-// Reinforce local persistence even if Auth was already initialized.
-setPersistence(auth, browserLocalPersistence).catch(() => {
-  // Ignore if persistence cannot be changed in this browser context.
-});
-
+const auth = getAuth(app);
 const db = getFirestore(app);
 
 export { app, auth, db, firebaseConfig };
