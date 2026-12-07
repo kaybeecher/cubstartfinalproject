@@ -1397,3 +1397,60 @@ dialog select {
     min-height: 310px;
   }
 }
+
+/* Smart task recommendation */
+
+.recommended-task {
+  margin-bottom: 16px;
+  padding: 16px;
+  border: 1px solid #f0dbd5;
+  border-radius: 14px;
+  background: #fff8f4;
+}
+
+.recommended-heading {
+  margin-bottom: 8px;
+  color: #b8786f;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.recommended-title {
+  margin: 0 0 6px;
+  color: #514047;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.recommended-details {
+  margin: 0;
+  color: #987f7d;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.urgency-indicator {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.urgency-red {
+  color: #a83232;
+  background: #ffe2df;
+}
+
+.urgency-yellow {
+  color: #8a6415;
+  background: #fff0c9;
+}
+
+.urgency-green {
+  color: #28734b;
+  background: #ddf4e5;
+}

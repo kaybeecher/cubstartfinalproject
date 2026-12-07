@@ -7,7 +7,12 @@ import {
 const COLLECTION = "focusSessions";
 
 /** A completed focus session is stored once, never for breaks or resets. */
-export async function saveFocusSession({ startedAt, endedAt, durationMinutes }) {
+export async function saveFocusSession({
+  startedAt,
+  endedAt,
+  durationMinutes,
+  durationSeconds
+}) {
   const user = auth.currentUser;
   if (!user) throw new Error("Sign in before recording a focus session.");
   if (!(startedAt instanceof Date) || !(endedAt instanceof Date)) {
@@ -17,13 +22,20 @@ export async function saveFocusSession({ startedAt, endedAt, durationMinutes }) 
     throw new Error("Invalid focus session duration.");
   }
 
+const recordedSeconds = Number.isFinite(durationSeconds)
+  ? Math.round(durationSeconds)
+  : Math.round(durationMinutes * 60);
+
+if (recordedSeconds <= 0 || recordedSeconds > 180 * 60) {
+  throw new Error("Invalid focus session duration.");
+}
   const result = await addDoc(collection(db, COLLECTION), {
-    userId: user.uid,
-    mode: "focus",
-    startedAt,
-    endedAt,
-    durationMinutes,
-    createdAt: serverTimestamp(),
+   userId: user.uid,
+mode: "focus",
+startedAt,
+endedAt,
+durationMinutes: recordedSeconds / 60,
+createdAt: serverTimestamp(),
   });
   return result.id;
 }

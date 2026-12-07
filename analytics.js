@@ -56,7 +56,11 @@ function minutesByDay(sessions) {
     if (session.mode !== "focus") continue;
 
     const ended = toDate(session.endedAt);
-    const minutes = Number(session.durationMinutes);
+    const minutes = Number.isFinite(
+  Number(session.durationSeconds)
+)
+  ? Number(session.durationSeconds) / 60
+  : Number(session.durationMinutes);
 
     if (
       !ended ||
@@ -608,14 +612,13 @@ function renderAnalytics(assignments, sessions) {
     }
   });
 
-  // Study Activity uses completed-task estimated hours.
-  createBars(
-    document.getElementById("studyBars"),
-    weekDates,
-    taskDaily,
-    "estimated completed-task effort"
-  );
-
+ // Study Activity uses completed-task estimated hours.
+createBars(
+  document.getElementById("studyBars"),
+  weekDates,
+  taskDaily,
+  "estimated task effort"
+);
   createTrendChart(taskDaily);
 
   const note = document.querySelector(
@@ -641,14 +644,14 @@ function renderDashboardFocus(sessions, assignments) {
   const daily = minutesByDay(sessions);
   const week = mondayOf(today);
 
-  createBars(
+    createBars(
     document.getElementById("weeklyBars"),
     Array.from(
       { length: 7 },
       (_, i) => addDays(week, i)
     ),
-    completedTaskMinutesByDay(assignments),
-    "estimated completed-task effort"
+    daily,
+    "actual timer-tracked study time"
   );
 
   const note = document.querySelector(
@@ -657,7 +660,7 @@ function renderDashboardFocus(sessions, assignments) {
 
   if (note) {
     note.textContent =
-      "Estimated hours from tasks completed this week.";
+      "Actual study time recorded by your focus timer this week.";
   }
 
   const history =
